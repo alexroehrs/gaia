@@ -1,9 +1,10 @@
 """
-Gera os 2 reports do Apêndice do artigo com use_gemini=True.
+Gera os 3 reports do Apêndice do artigo com use_gemini=True.
 
 Perfis selecionados manualmente:
   app1 — 2.9m M Sudeste  (0-5m, AME, SAM severo)
   app2 — 11.2m M CO      (9-11m, plano alimentar, estado normal)
+  app3 — 30.9m F Sul     (24-35m, plano alimentar, risco de sobrepeso)
 
 Saída: evaluation/appendix_artigo/
 """
@@ -43,13 +44,13 @@ PROFILES = [
         },
     },
     {
-        "label":  "app3_44m_M_SE",
+        "label":  "app3_31m_F_S",
         "profile": {
-            "age_months": 43.6,
-            "sex":        "M",
-            "weight_kg":  14.6,
-            "height_cm":  99.8,
-            "region":     "Sudeste",
+            "age_months": 30.9,
+            "sex":        "F",
+            "weight_kg":  13.9,
+            "height_cm":  89.5,
+            "region":     "Sul",
         },
     },
 ]
