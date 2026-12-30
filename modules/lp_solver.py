@@ -95,8 +95,8 @@ _FOOD_NAME_GROUP_CAPS: list[tuple[re.Pattern, float]] = [
     (re.compile(r"\babobrinha\b", re.IGNORECASE), 60.0),
 ]
 
-# alimentos excluídos do plano diário para 6–11 meses (ub = 0)
-# fígado: 5 g (menor porção após arredondamento) já excede o UL de vitamina A
+# Alimentos excluídos do plano diário de 6 a 11 meses.
+# Fígado: a porção mínima de 5 g excede o UL de vitamina A.
 _INFANT_EXCLUDED_FOODS: list[re.Pattern] = [
     re.compile(r"f[ií]gado", re.IGNORECASE),
 ]
@@ -138,11 +138,9 @@ def _ul_for_age(age_months: float) -> dict[str, float]:
     Fonte: IOM (2001) Dietary Reference Intakes for Vitamin A, Zinc, Iron;
            IOM (2000) DRI for Vitamin C; IOM (2011) DRI for Calcium.
 
-    Nota: para 6–11 meses o UL de vitamina A (600 µg, IOM 2001) é aplicado como
-    restrição rígida. Como o arredondamento de porções para 5 g já faz uma porção
-    mínima de fígado ultrapassar esse limite, o fígado é excluído do plano diário
-    nessa faixa (ver _INFANT_EXCLUDED_FOODS) e a meta de vitamina A é atendida por
-    hortaliças ricas em carotenoides, garantidas no pool pelo Meal Planner.
+    Nota: de 6 a 11 meses, o UL de vitamina A (600 µg; IOM, 2001) é restrição
+    rígida. O fígado é excluído nessa faixa (ver _INFANT_EXCLUDED_FOODS), pois a
+    menor porção após o arredondamento (5 g) excede esse limite.
     """
     if age_months < 6:       # 0–5 meses
         return {"iron_mg": 40.0}
@@ -220,7 +218,7 @@ def solve_daily_portions(
                     bounds[i] = (lo, min(hi, max_g))
                     break
 
-    # exclusões para lactentes de 6–11 meses (upper bound = 0)
+    # Exclusões para lactentes de 6 a 11 meses (limite superior nulo).
     if food_names and 6 <= age_months < 12:
         for i, name in enumerate(food_names):
             if any(p.search(name) for p in _INFANT_EXCLUDED_FOODS):
