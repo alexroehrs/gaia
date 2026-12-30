@@ -133,8 +133,8 @@ _ANCHOR_FOOD_PATTERNS: list[tuple[str, re.Pattern]] = [
     # Feijão: garante leguminosa canônica no pool (ENANI Nordeste pode priorizar
     # paçoca/amendoim no top-k, deslocando feijão da categoria)
     ("Leguminosas e derivados", re.compile(r"feij.{1,2}o", re.IGNORECASE)),
-    # Hortaliças ricas em carotenoides: fontes de vitamina A que substituem o fígado
-    # nos planos de 6–11 meses, onde o UL de vitamina A é restrição rígida no LP
+    # Hortaliças ricas em carotenoides: fontes de vitamina A nos planos de 6 a 11 meses,
+    # em que o fígado é excluído.
     ("TBCA", re.compile(r"batata\. doce.*cozida", re.IGNORECASE)),
     ("Verduras, hortaliças e derivados", re.compile(r"cenoura, cozida", re.IGNORECASE)),
     ("TBCA", re.compile(r"ab.{1,3}bora.*cozida", re.IGNORECASE)),
